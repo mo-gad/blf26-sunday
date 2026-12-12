@@ -405,4 +405,14 @@ if(window.__PRERENDER__){
 </script>
 
 
+<div id="upd" style="display:none;position:fixed;left:12px;right:12px;bottom:16px;z-index:9;background:#047857;color:#fff;border-radius:10px;padding:12px 14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center">Updated plan available · tap to refresh</div>
+<script>
+(function(){var V='2026-12-12-2';if(location.protocol!=='https:'&&location.hostname!=='localhost')return;
+function check(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j.v&&j.v!==V)document.getElementById('upd').style.display='block';}).catch(function(){});}
+document.getElementById('upd').onclick=function(){var b=this;b.textContent='Refreshing…';
+  Promise.all([fetch('./',{cache:'no-store'}),fetch('index.html',{cache:'no-store'})]).then(function(rs){
+    return caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.open(k).then(function(c){return Promise.all([c.put('./',rs[0].clone()),c.put('index.html',rs[1].clone())]);});}));});
+  }).then(function(){location.reload();},function(){location.reload();});};
+check();document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});})();
+</script>
 </body></html>
